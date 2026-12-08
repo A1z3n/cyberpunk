@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "alexey.aura",
+  "name": "Wallpaper Aura",
+  "version": "1.0.0",
+  "author": "alexey",
+  "description": "Audio-reactive glow and ripples over the wallpaper",
+  "kinds": ["service"],
+  "entryPoints": { "service": "Service.qml" }
+}

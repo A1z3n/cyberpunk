@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "alexey.spectrum",
+  "name": "Audio Spectrum",
+  "version": "1.0.0",
+  "author": "alexey",
+  "description": "Live five-band audio spectrum next to the playing track",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Spectrum",
+    "description": "Live audio spectrum bars while music plays",
+    "category": "Media",
+    "allowMultiple": false,
+    "defaultSection": "centerEnd"
+  }
+}
