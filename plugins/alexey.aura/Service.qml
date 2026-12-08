@@ -30,8 +30,20 @@ Item {
   property real level: 0
   property real flash: 0
 
-  // The kick, /Bass.qml: `flash` jumps to the punch
-  // and falls in about a fifth of a second.
+  // Glow tuning. The shader reads these as uniforms, so editing them needs
+  // only a shell restart, no qsb rebuild.
+  property real glowBase: 0.015      // in silence
+  property real glowLevel: 0.09      // added by the smoothed loudness
+  property real glowFlash: 0.16      // added by a kick
+  property real glowDark: 0.35       // share of the glow a black pixel gets
+  property real glowBright: 0.65     // the extra a white pixel gets (dark+bright = 1)
+
+  // The flinch (zoom) tuning.
+  property real zoomLevel: 0.004
+  property real zoomFlash: 0.15
+
+  // The kick: `flash` jumps to the punch and falls in about a fifth of a
+  // second.
   Behavior on flash {
     NumberAnimation { duration: 150; easing.type: Easing.OutCubic }
   }
@@ -43,8 +55,8 @@ Item {
   readonly property bool isVideo: /\.(mp4|m4v|mov|webm|mkv|avi)$/i.test(wallpaperPath)
   readonly property bool shown: (playing || tail) && !hold && wallpaperPath !== "" && !isVideo
 
-  // The music's flinch: a little bigger than before, still only a breath.
-  readonly property real zoom: 1 + level * 0.004 + flash * 0.15
+  // The music's flinch.
+  readonly property real zoom: 1 + level * zoomLevel + flash * zoomFlash
 
   readonly property string helper: Qt.resolvedUrl("bin/pulse.py").toString().replace(/^file:\/\//, "")
 
@@ -195,6 +207,11 @@ Item {
           property var source: baseTexture
           property real level: root.level
           property real flash: root.flash
+          property real glowBase: root.glowBase
+          property real glowLevel: root.glowLevel
+          property real glowFlash: root.glowFlash
+          property real glowDark: root.glowDark
+          property real glowBright: root.glowBright
         }
       }
     }

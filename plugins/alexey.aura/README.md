@@ -12,37 +12,48 @@ There are no ribbons; the picture itself stays still otherwise.
   background change it stays hidden for 3.6 s so the stock transition and the
   intro play first.
 - `shaders/wall.frag` (compiled to `wall.frag.qsb`) multiplies the sampled
-  picture by `1 + glow * (0.35 + 0.65 * luminance)`: highlights bloom, dark
-  pixels stay put. `glow = 0.015 + 0.09 * level + 0.16 * flash`.
+  picture by `1 + glow * (glowDark + glowBright * luminance)`: highlights
+  bloom, dark pixels stay put. `glow = glowBase + glowLevel * level +
+  glowFlash * flash`, and all five coefficients are QML properties passed as
+  uniforms.
 - `bin/pulse.py` captures the default sink monitor with `parec`, runs
   overlapping 2048-point FFTs through FFTW and prints
   `level bass beat punch b0 … b15` at about 47 fps. `beat`/`punch` are a kick
   (bass onset against a rolling average) and its strength.
 
-Rebuild the shader after editing it:
-
-```bash
-/usr/lib/qt6/bin/qsb -o shaders/wall.frag.qsb --qt6 shaders/wall.frag
-```
-
 ## Tuning
 
-`shaders/wall.frag`:
+Everything below lives in `Service.qml` and needs only a shell restart:
 
-- `glow` — `0.015 + 0.09 * level + 0.16 * flash`; raise the `flash` term for a
-  stronger kick.
+| Property | Default | What it does |
+|---|---|---|
+| `glowBase` | `0.015` | glow in silence |
+| `glowLevel` | `0.09` | glow added by the smoothed loudness |
+| `glowFlash` | `0.16` | glow added by a kick |
+| `glowDark` | `0.35` | share of the glow a black pixel gets |
+| `glowBright` | `0.65` | the extra a white pixel gets (keep `dark + bright = 1`) |
+| `zoomLevel` | `0.004` | zoom added by the loudness |
+| `zoomFlash` | `0.15` | zoom added by a kick |
 
-`Service.qml`:
+The kick's shape:
 
-- `zoom` — `1 + level * 0.004 + flash * 0.012`, the music's flinch.
-- `Behavior` durations — how fast the kick falls (200 ms).
-- `hold` timer — how long the layer stays hidden after a background change.
+- `Behavior on flash` duration (150 ms) — how fast a kick fades.
+- `flashTimer` interval (120 ms) — how long it holds before fading.
+- `Math.max(0.25, p / 100)` in the pulse reader — the weakest visible kick.
 
 `bin/pulse.py`:
 
 - `BEAT_REFRACTORY` and the `flux > max(0.09, flux_avg * 2.4)` test — what
   counts as a kick; the fourth output column is its punch.
-- `LEVEL_*` — smoothing of the overall level.
+- `LEVEL_ATTACK` / `LEVEL_RELEASE` — smoothing of the overall level.
+- `FLOOR_DB` / `CEIL_DB` — the loudness range mapped to 0..1.
+
+Apply changes with `omarchy restart shell`. The shader only needs a rebuild if
+its code (not these coefficients) changes:
+
+```bash
+/usr/lib/qt6/bin/qsb -o shaders/wall.frag.qsb --qt6 shaders/wall.frag
+```
 
 Preview without music: set `forceDemo: true` in `Service.qml` and run
 `omarchy restart shell`.
