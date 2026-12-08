@@ -15,8 +15,8 @@ plugins that put the music into the desktop:
 ## Install
 
 ```bash
-git clone https://github.com/A1z3n/pixel-nocturne
-cd pixel-nocturne
+git clone https://github.com/A1z3n/cyberpunk
+cd cyberpunk
 ./install.sh
 ```
 
