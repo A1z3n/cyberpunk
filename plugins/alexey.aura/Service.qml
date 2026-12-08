@@ -33,8 +33,8 @@ Item {
   // Glow tuning. The shader reads these as uniforms, so editing them needs
   // only a shell restart, no qsb rebuild.
   property real glowBase: 0.0      // in silence
-  property real glowLevel: 0.19      // added by the smoothed loudness
-  property real glowFlash: 0.26      // added by a kick
+  property real glowLevel: 0.3      // added by the smoothed loudness
+  property real glowFlash: 0.2      // added by a kick
   property real glowDark: 0.35       // share of the glow a black pixel gets
   property real glowBright: 0.65     // the extra a white pixel gets (dark+bright = 1)
 
@@ -43,11 +43,11 @@ Item {
   // a dim one pushed without touching the coefficients above. Files not listed
   // use 1.0.
   property var glowGains: ({
-    "1-moon-rise": 1.0,
+    "1-moon-rise": 2.0,
     "2-city-lights": 1.0,
-    "3-rain-street": 1.0,
-    "4-night-city": 1.0,
-    "5-cyberpunk": 1.0
+    "3-rain-street": 0.8,
+    "4-night-city": 0.8,
+    "5-cyberpunk": 1.2
   })
   readonly property string wallpaperStem: {
     const name = String(wallpaperPath).split("/").pop()
@@ -61,8 +61,8 @@ Item {
   }
 
   // The flinch (zoom) tuning.
-  property real zoomLevel: 0.004
-  property real zoomFlash: 0.15
+  property real zoomLevel: 0.01
+  property real zoomFlash: 0.05
 
   // The kick: `flash` jumps to the punch and falls in about a fifth of a
   // second.

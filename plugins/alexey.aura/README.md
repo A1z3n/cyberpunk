@@ -19,22 +19,24 @@ There are no ribbons; the picture itself stays still otherwise.
 - `bin/pulse.py` captures the default sink monitor with `parec`, runs
   overlapping 2048-point FFTs through FFTW and prints
   `level bass beat punch b0 … b15` at about 47 fps. `beat`/`punch` are a kick
-  (bass onset against a rolling average) and its strength.
+  (bass onset against a rolling average) and its strength. The bass is
+  auto-ranged: it is mapped against its own recent peak, not an absolute dB
+  scale, so loud tracks still keep their transients instead of pinning at 1.0.
 
 ## Tuning
 
 Everything below lives in `Service.qml` and needs only a shell restart:
 
-| Property | Default | What it does |
+| Property | Current | What it does |
 |---|---|---|
-| `glowBase` | `0.015` | glow in silence |
-| `glowLevel` | `0.09` | glow added by the smoothed loudness |
-| `glowFlash` | `0.16` | glow added by a kick |
+| `glowBase` | `0.0` | glow in silence |
+| `glowLevel` | `0.3` | glow added by the smoothed loudness |
+| `glowFlash` | `0.2` | glow added by a kick |
 | `glowDark` | `0.35` | share of the glow a black pixel gets |
 | `glowBright` | `0.65` | the extra a white pixel gets (keep `dark + bright = 1`) |
-| `glowGains` | all `1.0` | per-wallpaper multiplier for the whole glow |
-| `zoomLevel` | `0.004` | zoom added by the loudness |
-| `zoomFlash` | `0.15` | zoom added by a kick |
+| `glowGains` | per file | per-wallpaper multiplier for the whole glow |
+| `zoomLevel` | `0.01` | zoom added by the loudness |
+| `zoomFlash` | `0.05` | zoom added by a kick |
 
 Per-wallpaper glow: `glowGains` is keyed by the file's stem (name without the
 extension), and anything not listed uses `1.0`. It scales the whole glow, so a
@@ -47,7 +49,7 @@ property var glowGains: ({
   "2-city-lights": 1.4,
   "3-rain-street": 1.0,
   "4-night-city": 0.7,
-  "5-cyberpunk": 1.0
+  "5-cyberpunk": 1.2
 })
 ```
 
@@ -59,8 +61,11 @@ The kick's shape:
 
 `bin/pulse.py`:
 
-- `BEAT_REFRACTORY` and the `flux > max(0.09, flux_avg * 2.4)` test — what
-  counts as a kick; the fourth output column is its punch.
+- `BEAT_REFRACTORY` and the `flux > max(0.06, flux_avg * 2.0)` test — what
+  counts as a kick; the fourth output column is its punch
+  (`(flux - 0.04) / 0.25`).
+- the auto-range in the bass map (26 dB window under a slowly falling peak,
+  0.08 dB per frame) — raise the window for calmer dynamics.
 - `LEVEL_ATTACK` / `LEVEL_RELEASE` — smoothing of the overall level.
 - `FLOOR_DB` / `CEIL_DB` — the loudness range mapped to 0..1.
 

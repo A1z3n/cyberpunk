@@ -76,6 +76,7 @@ samples = [0.0] * N
 level = 0.0
 bass = 0.0
 prev_bass = 0.0
+bass_peak = 0.0
 flux_avg = 0.0
 last_beat = 0.0
 bands = [0.0] * BAND_COUNT
@@ -134,7 +135,7 @@ def to_display(db):
 
 
 def main():
-    global samples, level, bass, prev_bass, flux_avg, last_beat, bands
+    global samples, level, bass, prev_bass, bass_peak, flux_avg, last_beat, bands
     out = sys.stdout
     proc = None
     dev = None
@@ -180,7 +181,12 @@ def main():
         full_db = 20.0 * math.log10(band_power(*_FULL_BINS) + 1e-9)
         bass_db = 20.0 * math.log10(band_power(*_BASS_BINS) + 1e-9)
         full_value = to_display(full_db)
-        bass_value = to_display(bass_db)
+        # Bass is auto-ranged: loud tracks pin an absolute map at 1.0, and a
+        # pinned low end has no transients left to detect kicks in.
+        if bass_peak == 0.0:
+            bass_peak = bass_db
+        bass_peak = max(bass_db, bass_peak - 0.08)
+        bass_value = min(1.0, max(0.0, (bass_db - (bass_peak - 26.0)) / 26.0))
 
         level += (full_value - level) * (_A_LEVEL_UP if full_value > level else _A_LEVEL_DOWN)
         bass += (bass_value - bass) * (_A_BASS_UP if bass_value > bass else _A_BASS_DOWN)
@@ -200,11 +206,11 @@ def main():
 
         beat = 0
         punch = 0.0
-        if (flux > max(0.09, flux_avg * 2.4)
+        if (flux > max(0.06, flux_avg * 2.0)
                 and now - last_beat > BEAT_REFRACTORY):
             beat = 1
             last_beat = now
-            punch = min(1.0, max(0.0, (flux - 0.05) / 0.30))
+            punch = min(1.0, max(0.0, (flux - 0.04) / 0.25))
 
         cols = [str(int(round(v * 100))) for v in bands]
         out.write(f"{int(round(level * 100))} {int(round(bass * 100))} {beat} {int(round(punch * 100))} " + " ".join(cols) + "\n")
