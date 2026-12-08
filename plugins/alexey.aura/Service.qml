@@ -32,11 +32,33 @@ Item {
 
   // Glow tuning. The shader reads these as uniforms, so editing them needs
   // only a shell restart, no qsb rebuild.
-  property real glowBase: 0.015      // in silence
-  property real glowLevel: 0.09      // added by the smoothed loudness
-  property real glowFlash: 0.16      // added by a kick
+  property real glowBase: 0.0      // in silence
+  property real glowLevel: 0.19      // added by the smoothed loudness
+  property real glowFlash: 0.26      // added by a kick
   property real glowDark: 0.35       // share of the glow a black pixel gets
   property real glowBright: 0.65     // the extra a white pixel gets (dark+bright = 1)
+
+  // Per-wallpaper glow gain, keyed by the file's stem (name without the
+  // extension). It scales the whole glow, so a bright picture can be tamed and
+  // a dim one pushed without touching the coefficients above. Files not listed
+  // use 1.0.
+  property var glowGains: ({
+    "1-moon-rise": 1.0,
+    "2-city-lights": 1.0,
+    "3-rain-street": 1.0,
+    "4-night-city": 1.0,
+    "5-cyberpunk": 1.0
+  })
+  readonly property string wallpaperStem: {
+    const name = String(wallpaperPath).split("/").pop()
+    const dot = name.lastIndexOf(".")
+    return dot > 0 ? name.slice(0, dot) : name
+  }
+  readonly property real glowGain: {
+    const value = glowGains ? glowGains[wallpaperStem] : undefined
+    const number = Number(value)
+    return (value === undefined || value === null || !isFinite(number)) ? 1.0 : number
+  }
 
   // The flinch (zoom) tuning.
   property real zoomLevel: 0.004
@@ -212,6 +234,7 @@ Item {
           property real glowFlash: root.glowFlash
           property real glowDark: root.glowDark
           property real glowBright: root.glowBright
+          property real glowGain: root.glowGain
         }
       }
     }

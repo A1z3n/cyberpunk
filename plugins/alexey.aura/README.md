@@ -13,9 +13,9 @@ There are no ribbons; the picture itself stays still otherwise.
   intro play first.
 - `shaders/wall.frag` (compiled to `wall.frag.qsb`) multiplies the sampled
   picture by `1 + glow * (glowDark + glowBright * luminance)`: highlights
-  bloom, dark pixels stay put. `glow = glowBase + glowLevel * level +
-  glowFlash * flash`, and all five coefficients are QML properties passed as
-  uniforms.
+  bloom, dark pixels stay put. `glow = (glowBase + glowLevel * level +
+  glowFlash * flash) * glowGain`, and all coefficients are QML properties
+  passed as uniforms; `glowGain` is picked per wallpaper.
 - `bin/pulse.py` captures the default sink monitor with `parec`, runs
   overlapping 2048-point FFTs through FFTW and prints
   `level bass beat punch b0 … b15` at about 47 fps. `beat`/`punch` are a kick
@@ -32,8 +32,24 @@ Everything below lives in `Service.qml` and needs only a shell restart:
 | `glowFlash` | `0.16` | glow added by a kick |
 | `glowDark` | `0.35` | share of the glow a black pixel gets |
 | `glowBright` | `0.65` | the extra a white pixel gets (keep `dark + bright = 1`) |
+| `glowGains` | all `1.0` | per-wallpaper multiplier for the whole glow |
 | `zoomLevel` | `0.004` | zoom added by the loudness |
 | `zoomFlash` | `0.15` | zoom added by a kick |
+
+Per-wallpaper glow: `glowGains` is keyed by the file's stem (name without the
+extension), and anything not listed uses `1.0`. It scales the whole glow, so a
+bright picture can be tamed and a dim one pushed without touching the
+coefficients above:
+
+```qml
+property var glowGains: ({
+  "1-moon-rise": 1.0,
+  "2-city-lights": 1.4,
+  "3-rain-street": 1.0,
+  "4-night-city": 0.7,
+  "5-cyberpunk": 1.0
+})
+```
 
 The kick's shape:
 

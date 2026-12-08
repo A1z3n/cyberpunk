@@ -15,6 +15,7 @@ layout(std140, binding = 0) uniform buf {
     float glowFlash;     // glow added by a kick
     float glowDark;      // share of the glow a black pixel gets
     float glowBright;    // the extra a white pixel gets
+    float glowGain;      // per-wallpaper multiplier for the whole glow
 };
 layout(binding = 1) uniform sampler2D source;
 
@@ -25,7 +26,7 @@ float lum(vec3 c) {
 void main() {
     vec3 col = texture(source, qt_TexCoord0).rgb;
     float l = lum(col);
-    float glow = glowBase + glowLevel * level + glowFlash * flash;
+    float glow = (glowBase + glowLevel * level + glowFlash * flash) * glowGain;
     col *= 1.0 + glow * (glowDark + glowBright * l);
     fragColor = vec4(col, 1.0) * qt_Opacity;
 }
