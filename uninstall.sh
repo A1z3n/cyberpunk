@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Remove the Pixel Nocturne suite's theme and plugins. The current wallpaper
+# Remove the Cyberpunk suite's theme and plugins. The current wallpaper
 # and theme selection are left as they are; pick another theme afterwards.
 set -euo pipefail
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Restore the Pixel Nocturne theme, its wallpapers and its two shell plugins
+# Restore the Cyberpunk theme, its wallpapers and its two shell plugins
 # (the audio spectrum in the bar and the wallpaper aura).
 set -euo pipefail
 
