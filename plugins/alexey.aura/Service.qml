@@ -43,11 +43,13 @@ Item {
   // a dim one pushed without touching the coefficients above. Files not listed
   // use 1.0.
   property var glowGains: ({
-    "1-moon-rise": 2.0,
-    "2-city-lights": 1.0,
-    "3-rain-street": 0.8,
-    "4-night-city": 0.8,
-    "5-cyberpunk": 1.2
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0,
+    "4": 0.8,
+    "5": 1.2,
+    "6": 1.0,
+    "7": 1.0
   })
   readonly property string wallpaperStem: {
     const name = String(wallpaperPath).split("/").pop()

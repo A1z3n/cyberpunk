@@ -3,8 +3,8 @@
 An Omarchy theme with pixel-art night wallpapers and AI intros, plus two shell
 plugins that put the music into the desktop:
 
-- `theme/` — the Omarchy theme: `colors.toml`, two cyberpunk night wallpapers
-  and their AI intros (`backgrounds/intros/`). No live loops: the wallpapers
+- `theme/` — the Omarchy theme: `colors.toml`, seven cyberpunk night
+  wallpapers and their AI intros (`backgrounds/intros/`). No live loops: the wallpapers
   are static.
 - `plugins/alexey.aura/` — the wallpaper aura: the bright pixels lift with the
   music and bloom on a kick, the picture flinches slightly. It needs `python3`

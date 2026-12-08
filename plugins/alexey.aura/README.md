@@ -45,11 +45,8 @@ coefficients above:
 
 ```qml
 property var glowGains: ({
-  "1-moon-rise": 1.0,
-  "2-city-lights": 1.4,
-  "3-rain-street": 1.0,
-  "4-night-city": 0.7,
-  "5-cyberpunk": 1.2
+  "1": 1.0, "2": 1.0, "3": 1.0,
+  "4": 0.8, "5": 1.2, "6": 1.0, "7": 1.0
 })
 ```
 
