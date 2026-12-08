@@ -3,10 +3,10 @@
 # and theme selection are left as they are; pick another theme afterwards.
 set -euo pipefail
 
-theme="$HOME/.config/omarchy/themes/pixel-nocturne"
+theme="$HOME/.config/omarchy/themes/cyberpunk"
 plugins="$HOME/.config/omarchy/plugins"
 
-read -r -p "Remove the Pixel Nocturne theme and the aura/spectrum plugins? [y/N] " answer
+read -r -p "Remove the Cyberpunk theme and the aura/spectrum plugins? [y/N] " answer
 case ${answer:-} in
   y|Y) ;;
   *) echo "Nothing removed."; exit 0 ;;

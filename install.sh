@@ -5,7 +5,7 @@ set -euo pipefail
 
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 theme_src="$here/theme"
-theme_dst="$HOME/.config/omarchy/themes/pixel-nocturne"
+theme_dst="$HOME/.config/omarchy/themes/cyberpunk"
 plugin_dst="$HOME/.config/omarchy/plugins"
 
 [[ -f $theme_src/colors.toml ]] || {
@@ -33,7 +33,7 @@ for src in "$here"/plugins/*/; do
 done
 
 echo "Applying the theme"
-omarchy theme set "Pixel Nocturne"
+omarchy theme set "Cyberpunk"
 
 echo "Enabling the wallpaper aura"
 omarchy plugin enable alexey.aura 2>/dev/null || true
@@ -46,7 +46,7 @@ omarchy restart shell 2>/dev/null || true
 
 cat <<'EOF'
 
-Pixel Nocturne restored.
+Cyberpunk restored.
 
 The theme is static: the live loops were removed and are not part of this
 suite. Wallpapers and AI intros are in the theme's backgrounds/.

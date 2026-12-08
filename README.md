@@ -1,10 +1,11 @@
-# Pixel Nocturne
+# Cyberpunk
 
 An Omarchy theme with pixel-art night wallpapers and AI intros, plus two shell
 plugins that put the music into the desktop:
 
-- `theme/` — the Omarchy theme: `colors.toml`, three wallpapers and three AI
-  intros (`backgrounds/intros/`). No live loops: the wallpapers are static.
+- `theme/` — the Omarchy theme: `colors.toml`, two cyberpunk night wallpapers
+  and their AI intros (`backgrounds/intros/`). No live loops: the wallpapers
+  are static.
 - `plugins/alexey.aura/` — the wallpaper aura: the bright pixels lift with the
   music and bloom on a kick, the picture flinches slightly. It needs `python3`
   and `parec` (both ship with Omarchy) and uses FFTW.
@@ -20,7 +21,7 @@ cd pixel-nocturne
 ```
 
 The script copies the theme and plugins into `~/.config/omarchy/`, runs
-`omarchy theme set "Pixel Nocturne"`, enables the aura, puts the spectrum after
+`omarchy theme set "Cyberpunk"`, enables the aura, puts the spectrum after
 `omarchy.media`, and restarts the shell.
 
 ## After installing
