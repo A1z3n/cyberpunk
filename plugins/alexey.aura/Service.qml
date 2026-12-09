@@ -25,7 +25,9 @@ Item {
 
   // Flip to true to preview the effect with synthetic levels, without music.
   property bool forceDemo: false
-  readonly property bool playing: forceDemo || mprisPlaying
+  // Keep the effect running for players that do not publish MPRIS (mpv, games).
+  property bool forceActive: false
+  readonly property bool playing: forceActive || forceDemo || mprisPlaying
 
   property real level: 0
   property real flash: 0
